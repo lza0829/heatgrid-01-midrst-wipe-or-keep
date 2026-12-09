@@ -87,6 +87,11 @@ def api_dual():
     return ui_only(suite.dual_slot_view())
 
 
+@app.post("/api/midrst")
+def api_midrst():
+    return ui_only(suite.midrst_view())
+
+
 @app.post("/api/batch")
 def api_batch():
     return ui_only(suite.batch_fields_view())

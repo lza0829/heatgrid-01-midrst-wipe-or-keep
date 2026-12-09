@@ -19,6 +19,7 @@ const STEPS = [
   ["/walls", "边壁设定"],
   ["/spots", "热斑清单"],
   ["/sanitize", "访存巡检"],
+  ["/midrst", "清场听边"],
   ["/pass", "通关并表"],
   ["/howto", "使用须知"],
 ];
@@ -169,6 +170,20 @@ function PassPage() {
   );
 }
 
+function MidrstPage() {
+  const { data, err, busy, load } = usePage("/api/midrst", "POST");
+  return (
+    <Sheet
+      title="清场听边"
+      data={data}
+      err={err}
+      busy={busy}
+      onRun={load}
+      runLabel="拨档核验（两档对调）"
+    />
+  );
+}
+
 function HowtoPage() {
   const { data, err, busy, load } = usePage("/api/guide");
   return <Sheet title="使用须知" data={data} err={err} busy={busy} onReload={load} />;
@@ -203,6 +218,7 @@ export default function App() {
           <Route path="/walls" element={<WallsPage />} />
           <Route path="/spots" element={<SpotsPage />} />
           <Route path="/sanitize" element={<SanitizePage />} />
+          <Route path="/midrst" element={<MidrstPage />} />
           <Route path="/pass" element={<PassPage />} />
           <Route path="/howto" element={<HowtoPage />} />
         </Routes>

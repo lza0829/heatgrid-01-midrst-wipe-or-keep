@@ -282,6 +282,30 @@ def dual_slot_view() -> dict[str, Any]:
     return ds.run_dual(a, b)
 
 
+def midrst_view() -> dict[str, Any]:
+    """清场听边核验：wipe/keep 两档对调、满程对照、权威拨档持久与双槽隔离。"""
+    try:
+        from harness import midrst as mr
+    except ImportError:
+        from . import midrst as mr  # type: ignore
+    try:
+        report = mr.run_checks()
+    except Exception as exc:  # 控制面不得因核验异常而崩
+        return {
+            "title": "清场听边核验",
+            "summary": "清场听边核验执行异常",
+            "lines": [f"{type(exc).__name__}: {exc}"],
+            "ok": False,
+        }
+    return {
+        "title": report.get("title") or "清场听边核验",
+        "summary": report.get("summary") or "",
+        "lines": list(report.get("lines") or [])[-40:],
+        "table": report.get("table"),
+        "ok": bool(report.get("ok")),
+    }
+
+
 def batch_fields_view() -> dict[str, Any]:
     script = SCRIPTS / "run_batch_fields.sh"
     target = FIX / "batch_two_good_one_bad"

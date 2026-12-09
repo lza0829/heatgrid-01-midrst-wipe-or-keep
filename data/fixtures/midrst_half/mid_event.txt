@@ -1,0 +1,7 @@
+# 半程清场夹具 midrst_half（nx=ny=16, steps=20）
+# 清场落在推进过半：完成 10 个完整步之后、第 11 步之前触发（step=10）。
+# 本行不写死档位：听由仓库权威拨档决定
+# （solver/policies/bc_authority/current，或 HEATGRID_MIDRST_POLICY / 命令行第 8 参）。
+#   midrst_wipe = 归边净场：内点清回零场 + 边壁约束，中行只剩边壁痕迹
+#   midrst_keep = 续跑留场：清场不动字段，中行原样等于清场前集合
+event step=10

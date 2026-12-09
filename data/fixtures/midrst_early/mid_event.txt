@@ -1,0 +1,4 @@
+# 更早步位清场夹具 midrst_early（nx=ny=16, steps=20）
+# 清场落在更早步位：完成 5 个完整步之后触发（step=5）。
+# 档位与 midrst_half 同听一个权威；拨到对面后，本夹具中行集合同样整份对调。
+event step=5

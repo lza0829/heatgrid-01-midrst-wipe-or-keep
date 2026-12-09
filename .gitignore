@@ -1,0 +1,31 @@
+# ===== C++ 求解器构建产物（本地重定位工具链 / Docker 内均会重新生成）=====
+/build/
+*.o
+*.obj
+*.a
+*.so
+
+# ===== Python 缓存与虚拟环境 =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# ===== 运行期生成产物（保留 data/runs/.gitkeep 占位）=====
+/data/runs/*
+!/data/runs/.gitkeep
+
+# ===== 前端依赖与构建产物（源码在 frontend/src，镜像内自行 npm build）=====
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.npmcache/
+
+# ===== 编辑器 / 操作系统杂项 =====
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
